@@ -105,6 +105,21 @@ window.SG_FS = (function () {
     document.addEventListener('keydown', go, true);
   }
 
+  /* 시험 화면(.exam-shell)은 누가 어떻게 열었든 전체화면으로 본다 — 새 탭에서 열어
+     sessionStorage 표시가 없거나, 선생님·관리자가 미리 보는 경우도. 다만 잠그지는
+     않는다(arm 하지 않음): 첫 클릭·키 입력 한 번에 전체화면만 연다. 보통 그 첫
+     동작이 안내 화면의 Begin 이다. */
+  function enterOnFirstGesture() {
+    if (!shell() || armed() || on()) return;
+    function go() {
+      document.removeEventListener('pointerdown', go, true);
+      document.removeEventListener('keydown', go, true);
+      if (!veilOpen()) enter();
+    }
+    document.addEventListener('pointerdown', go, true);
+    document.addEventListener('keydown', go, true);
+  }
+
   /* ── 창 잠금 ───────────────────────────────────────────── */
 
   var SELF = (document.currentScript && document.currentScript.src) || '';
@@ -382,6 +397,7 @@ window.SG_FS = (function () {
     document.addEventListener('fullscreenchange', rearmOnGesture);
     document.addEventListener('webkitfullscreenchange', rearmOnGesture);
     rearmOnGesture();
+    enterOnFirstGesture();
     bindLock();
     watch();
   }
