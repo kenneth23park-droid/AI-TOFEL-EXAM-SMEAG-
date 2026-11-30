@@ -453,7 +453,10 @@
 // v129: tests.html 모의고사 목록을 세트 번호 순(SET 1→12)으로 다시 놓는다 — 셸이라 판올림.
 // v130: 시험 화면은 로그인 표시가 없어도(새 탭·선생님 미리보기) 첫 클릭에 전체화면으로 연다
 //       (assets/sg-fullscreen.js enterOnFirstGesture) — 셸이라 판올림.
-const VERSION = 'sg-v130';
+// v131: 다른 출처(Supabase) 요청을 서비스워커가 가로채 cache-first 로 굳히던 것을 멈춘다.
+//       관리자 성적표가 옛 목록만 보여 11/18·11/25 응시가 빠져 보였다. 판올림으로
+//       이미 캐시에 굳은 조회 응답도 함께 지운다.
+const VERSION = 'sg-v131';
 const SHELL = 'sg-shell-' + VERSION;
 // 판올림과 무관하게 살아남는다 — 갱신은 해시가, 정리는 offline-prep 의 prune 이 한다.
 const MEDIA = 'sg-media-v2';
@@ -581,6 +584,14 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+
+  // 다른 출처(Supabase REST·Auth·Storage 등)는 손대지 않는다. 맨 아래 셸 분기가
+  // cache-first 라 여기서 걸러 내지 않으면 DB 조회 응답까지 캐시에 굳는다 —
+  // 관리자 성적표가 판올림 직후 처음 받은 목록(402건)만 계속 보여 주고 그 뒤로
+  // 올라온 응시(smeag059 SET3·SET4 등)는 DB 에 있는데도 보이지 않았다.
+  // Authorization 헤더는 캐시 키가 아니므로 같은 기기의 다른 계정에게 앞사람의
+  // 조회 결과가 돌아갈 위험도 있었다.
+  if (url.origin !== self.location.origin) return;
 
   // offline-prep.js 가 "바뀐 파일을 다시 받는" 요청에 붙이는 표식. 미디어 분기는
   // cache-first 라, 이 표식이 없으면 갱신하러 보낸 요청조차 캐시에 있는 옛 파일로
