@@ -456,7 +456,10 @@
 // v131: 다른 출처(Supabase) 요청을 서비스워커가 가로채 cache-first 로 굳히던 것을 멈춘다.
 //       관리자 성적표가 옛 목록만 보여 11/18·11/25 응시가 빠져 보였다. 판올림으로
 //       이미 캐시에 굳은 조회 응답도 함께 지운다.
-const VERSION = 'sg-v131';
+// v132: 로그인 화면을 아이디·비밀번호만 남긴 단순 화면으로 바꾼다(login.html) — 셸이라 판올림.
+// v133: 전체화면·창 잠금은 시험 화면(.exam-shell)에서만 — 로그인·홈에서는 걸지 않는다
+//       (login.html, assets/sg-fullscreen.js) — 셸이라 판올림.
+const VERSION = 'sg-v133';
 const SHELL = 'sg-shell-' + VERSION;
 // 판올림과 무관하게 살아남는다 — 갱신은 해시가, 정리는 offline-prep 의 prune 이 한다.
 const MEDIA = 'sg-media-v2';

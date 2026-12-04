@@ -80,7 +80,8 @@ window.SG_FS = (function () {
     exit();
   }
 
-  /** 로그인 버튼이 눌린 그 순간에 부른다 — 여기가 유일하게 허용되는 시점이다. */
+  /** 시험 화면의 전체화면 버튼 같은 사용자 동작 안에서 부른다.
+      로그인은 arm() 만 한다 — 전체화면은 시험을 시작할 때 걸린다. */
   function armAndEnter() {
     arm();
     enter();
@@ -91,7 +92,8 @@ window.SG_FS = (function () {
      그대로 두고, 그다음 동작에서 또 한 번 시도한다. */
   var pending = false;
   function rearmOnGesture() {
-    if (pending || !armed() || on()) return;
+    // 시험 화면에서만 — 홈·대시보드·시험 목록에서는 전체화면을 걸지 않는다.
+    if (pending || !shell() || !armed() || on()) return;
     pending = true;
     function go() {
       pending = false;
@@ -129,8 +131,9 @@ window.SG_FS = (function () {
     return !!(el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen);
   }
 
-  /** 지금 이 화면이 잠겨 있는가 — 학생 세션이고, 전체화면을 걸 수 있는 기기다. */
-  function locked() { return armed() && supported(); }
+  /** 지금 이 화면이 잠겨 있는가 — 시험 화면이고, 학생 세션이고, 전체화면을 걸 수 있는 기기다.
+      홈·대시보드·시험 목록은 잠그지 않는다 — 전체화면은 시험을 시작해야 걸린다. */
+  function locked() { return !!shell() && armed() && supported(); }
 
   /* 브라우저가 스스로 처리해 버리는 것(Alt+Tab, Cmd+Q)은 애초에 오지 않는다.
      오는 것만 막는다. 크롬은 Ctrl+W·Ctrl+N 을 넘겨주지 않을 때가 있어 완벽하지 않다. */

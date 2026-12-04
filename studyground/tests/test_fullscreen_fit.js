@@ -85,8 +85,10 @@ ok(document.body.style.zoom === '', '확대율 1 인데 body 에 zoom 이 남았
 
 /* 5) 배선 */
 var login = fs.readFileSync(path.join(SG2, 'login.html'), 'utf8');
-ok(/submit[\s\S]{0,200}SG_FS\.armAndEnter\(\)/.test(login),
-   'login.html 의 submit 핸들러가 armAndEnter 를 부르지 않는다');
+ok(/submit[\s\S]{0,200}SG_FS\.arm\(\)/.test(login),
+   'login.html 의 submit 핸들러가 학생 표시(arm)를 남기지 않는다');
+ok(!/SG_FS\.armAndEnter\(\)/.test(login),
+   'login.html 이 로그인 순간 전체화면을 건다 — 전체화면은 시험을 시작할 때만');
 /* 선생님·관리자는 창을 여러 개 쓰므로 전체화면을 돌려준다. 이걸 어떻게 묻는지는
    화면이 바꿔 왔다 — isStaff() 한 번이었다가, 지금은 role() 을 받아 'teacher'·'admin'
    을 가른다(관리자는 admin.html 로 보내야 해서 역할 이름 자체가 필요해졌다).

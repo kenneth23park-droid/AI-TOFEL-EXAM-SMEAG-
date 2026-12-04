@@ -20,22 +20,6 @@
                    font-size:12.5px; color:var(--ink-2); }
   .seat-assigned b { color:var(--ink); }
   .seat-wait { font-size:12.5px; color:var(--muted); }
-  /* QR 스캐너 — 버튼을 누르기 전엔 카메라를 켜지 않는다. */
-  .scan { display:none; margin-bottom:14px; }
-  .scan.on { display:block; }
-  .scan video { width:100%; border-radius:12px; background:#111; aspect-ratio:4/3; object-fit:cover; }
-  .scan-msg { font-size:12px; color:var(--dim); margin-top:6px; text-align:center; }
-  .drop-account { margin:4px 0 14px; padding:12px; border:1px dashed #159b8e; border-radius:10px;
-                  color:var(--muted); font-size:12px; text-align:center; background:#f3fbfa; }
-  .drop-account.over, .drop-account.filled { background:#dff5f1; border-style:solid; color:var(--ink); }
-  .login-look { margin-top:8px; border:1px solid var(--line-2); border-radius:12px; background:#fff; overflow:hidden; }
-  .login-look[hidden] { display:none; }
-  .login-look button { width:100%; border:0; background:transparent; padding:9px 12px; text-align:left;
-                       font:inherit; cursor:pointer; border-top:1px solid var(--line); }
-  .login-look button:first-child { border-top:0; }
-  .login-look button:hover, .login-look button:focus { background:#f3fbfa; outline:none; }
-  .login-look .k { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:800; margin-right:10px; }
-  .login-look .v { color:var(--muted); font-size:12px; }
 </style>
 </head>
 <body>
@@ -43,49 +27,26 @@
 <header class="nav">
   <div class="nav-in">
     <a class="brand" href="index.html"><span class="brand-logo">S</span><span><b>SMEAG MockTest</b><small>Learn · Practice · Test · Repeat</small></span></a>
-    <div class="nav-right" style="margin-left:auto">
-      <a class="btn brand sm" href="signup.html"><span data-en>Sign Up Free</span><span data-ko>무료 가입</span></a>
-    </div>
   </div>
 </header>
 
+<!-- 단순 로그인 — 아이디와 비밀번호만. QR 스캔 버튼·계정 찾기 목록·가입 링크는 뺐다.
+     QR 카드를 폰으로 찍어 여는 주소(login.html#SG2|…)는 아래 스크립트가 그대로 받는다. -->
 <div class="auth">
   <div class="auth-card">
     <div class="seat-row" data-seat-badge hidden></div>
-    <h1><span data-en>Welcome back</span><span data-ko>다시 오신 걸 환영해요</span></h1>
-    <p class="sub"><span data-en>Log in to continue your TOEFL prep.</span><span data-ko>TOEFL 학습을 이어가려면 로그인하세요.</span></p>
+    <h1><span data-en>Log in</span><span data-ko>로그인</span></h1>
     <div class="auth-err" id="err"><span data-en></span><span data-ko></span></div>
-
-    <!-- QR 배부 카드로 들어오는 길. 카메라가 없으면 버튼 자체가 숨는다. -->
-    <button class="btn ghost block lg" type="button" id="scan-btn" hidden>
-      <span data-en>📷 Scan my QR card</span><span data-ko>📷 QR 카드 스캔</span></button>
-    <div class="scan" id="scan">
-      <video id="cam" muted playsinline></video>
-      <div class="scan-msg"><span data-en>Hold the QR card in front of the camera.</span><span data-ko>QR 카드를 카메라에 비추세요.</span></div>
-      <button class="btn ghost block sm mt-8" type="button" id="scan-stop"><span data-en>Cancel</span><span data-ko>취소</span></button>
-    </div>
-
-    <div class="divider" id="or-scan" hidden><span data-en>or type it</span><span data-ko>또는 직접 입력</span></div>
 
     <form id="f">
       <input type="hidden" id="exam-date" name="exam_date" value="">
-      <div class="scan-msg" style="text-align:left;margin-bottom:14px">
-        <span data-en>Your account name and exam date are found automatically.</span>
-        <span data-ko>계정 이름과 시험일은 자동으로 찾습니다.</span>
-      </div>
-      <div class="field"><label data-en>Student account</label><label data-ko>학생 계정 이름</label>
+      <div class="field"><label for="login"><span data-en>User ID</span><span data-ko>아이디</span></label>
         <input id="login" name="username" type="text" autocomplete="username" autocapitalize="none"
-               autocorrect="off" spellcheck="false" list="login-list" required aria-label="Student account"
-               placeholder="smeag007 or admin">
-        <datalist id="login-list"></datalist>
-        <div id="login-look" class="login-look" hidden></div>
-        <div class="scan-msg" style="text-align:left"><span data-en>Students: smeag000–smeag999, or the email you registered with. Staff: your admin ID.</span><span data-ko>수험생은 smeag000~smeag999 또는 등록한 이메일, 관리자는 관리자 아이디.</span></div></div>
-      <div class="field"><label data-en>Password</label><label data-ko>비밀번호</label>
-        <input id="pw" type="password" name="password" autocomplete="current-password" value="444444" required></div>
+               autocorrect="off" spellcheck="false" required></div>
+      <div class="field"><label for="pw"><span data-en>Password</span><span data-ko>비밀번호</span></label>
+        <input id="pw" type="password" name="password" autocomplete="current-password" required></div>
       <button class="btn brand block lg" id="go" type="submit"><span data-en>Log in</span><span data-ko>로그인</span></button>
     </form>
-    <div class="divider"><span data-en>or</span><span data-ko>또는</span></div>
-    <a class="btn ghost block" id="signup" href="signup.html"><span data-en>Sign up free</span><span data-ko>무료 가입</span></a>
     <div class="seat-assigned" id="seatAssigned" hidden></div>
   </div>
 </div>
@@ -96,7 +57,6 @@
 <script src="assets/app.js"></script>
 <script src="assets/sg-fullscreen.js"></script>
 <script src="assets/sg-auth.js"></script>
-<script src="assets/sg-qr.js"></script>
 <script src="assets/student-landing.js"></script>
 <script>
 /* 이메일 또는 학번 + 비밀번호 → Supabase 세션. ?next= 가 있으면 그 페이지로 돌아간다. */
@@ -105,10 +65,6 @@
   var f = document.getElementById('f'), go = document.getElementById('go'), err = document.getElementById('err');
   var examDateEl = document.getElementById('exam-date');
   var loginEl = document.getElementById('login');
-  var loginLook = document.getElementById('login-look');
-  var lookupTimer = null;
-  var lookupNonce = 0;
-  var AUTH_URL = 'https://qrmidnmlethqvdbmnyun.supabase.co/functions/v1/sg-auth';
 
   // ?next= 는 이 사이트 안의 페이지 이름만 받는다 — 외부 주소로 튕기지 않게.
   var raw = new URLSearchParams(location.search).get('next') || '';
@@ -134,62 +90,6 @@
   }
 
   function loadExamDate() { examDateEl.value = ''; }
-
-  function loadAccounts() {
-    var picked = '';
-    try { picked = localStorage.getItem('sg2_login_id') || ''; } catch (e) {}
-    var options = ['<option value="">Select account / 계정 선택</option>'];
-    var data = ['<option value="admin">admin</option>', '<option value="set1">set1</option>', '<option value="set2">set2</option>', '<option value="set3">set3</option>', '<option value="set4">set4</option>', '<option value="set5">set5</option>', '<option value="set6">set6</option>', '<option value="set7">set7</option>',
-      '<option value="set9">set9</option>', '<option value="set10">set10</option>',
-      '<option value="set11">set11</option>', '<option value="set12">set12</option>'];
-    for (var i = 0; i <= 999; i += 1) {
-      var id = 'smeag' + String(i).padStart(3, '0');
-      options.push('<option value="' + id + '">' + id + '</option>');
-      data.push('<option value="' + id + '">' + id + '</option>');
-    }
-    loginEl.setAttribute('list', 'login-list');
-    loginEl.value = picked || '';
-    var dl = document.getElementById('login-list');
-    if (dl) dl.innerHTML = data.join('');
-  }
-
-  function lookupAccounts(q) {
-    var v = String(q || '').trim();
-    if (lookupTimer) clearTimeout(lookupTimer);
-    if (!v || v.length < 2) {
-      loginLook.hidden = true;
-      loginLook.innerHTML = '';
-      return;
-    }
-    var my = ++lookupNonce;
-    lookupTimer = setTimeout(function () {
-      fetch(AUTH_URL, {
-        method: 'POST',
-        headers: { 'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFybWlkbm1sZXRocXZkYm1ueXVuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3Mzg3NzQsImV4cCI6MjEwMTMxNDc3NH0.U2cprYXkpIS_1tSAiEjCFuHAztZRwIIK6DYCCowgxg4', 'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFybWlkbm1sZXRocXZkYm1ueXVuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3Mzg3NzQsImV4cCI6MjEwMTMxNDc3NH0.U2cprYXkpIS_1tSAiEjCFuHAztZRwIIK6DYCCowgxg4', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'lookup', q: v, limit: 8 })
-      }).then(function (r) { return r.ok ? r.json() : { matches: [] }; }).then(function (j) {
-        if (my !== lookupNonce) return;
-        var rows = (j && j.matches) || [];
-        if (!rows.length) {
-          loginLook.hidden = true;
-          loginLook.innerHTML = '';
-          return;
-        }
-        loginLook.hidden = false;
-        loginLook.innerHTML = rows.map(function (r) {
-          return '<button type="button" data-login="' + String(r.student_id || '').replace(/"/g, '&quot;') + '">' +
-            '<span class="k">' + String(r.student_id || '') + '</span>' +
-            '<span>' + String(r.name || '—') + '</span>' +
-            (r.exam_date ? '<span class="v"> · ' + String(r.exam_date) + '</span>' : '') +
-            '</button>';
-        }).join('');
-      }).catch(function () {
-        if (my !== lookupNonce) return;
-        loginLook.hidden = true;
-        loginLook.innerHTML = '';
-      });
-    }, 160);
-  }
 
   /* ── 좌석이 정해 준 행선지 ──────────────────────────────────
    *
@@ -255,9 +155,8 @@
     go.disabled = true;
     return SG_AUTH.signIn(id, pw, examDate)
       .then(function () {
-        // 학생은 전체화면으로 들어간다. 선생님·관리자는 창을 여러 개 쓰므로 돌려준다.
-        // 전체화면 요청 자체는 버튼을 누른 순간에 이미 나갔다(아래 submit 핸들러) —
-        // 로그인 응답을 기다린 뒤에는 브라우저가 사용자 동작으로 쳐 주지 않는다.
+        // 학생 표시는 submit 에서 남겼다. 전체화면은 시험 화면에서 시작할 때 걸린다.
+        // 선생님·관리자는 창을 여러 개 쓰므로 표시를 지운다.
         if (!window.SG_FS) {
           return whoRole().then(function (r) { location.replace(landing(r)); });
         }
@@ -268,29 +167,17 @@
       })
       .catch(function (e2) {
         go.disabled = false;
-        document.getElementById('pw').value = '444444';
+        document.getElementById('pw').value = '';
         show(e2.message, e2.messageKo);
       });
   }
 
   loadExamDate();
-  loadAccounts();
-  lookupAccounts(loginEl.value);
-
-  loginEl.addEventListener('input', function () { lookupAccounts(loginEl.value); });
-  loginLook.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-login]');
-    if (!b) return;
-    loginEl.value = b.getAttribute('data-login') || '';
-    loginEl.focus();
-    lookupAccounts(loginEl.value);
-  });
 
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (window.SG_FS) SG_FS.armAndEnter();     // 누른 그 순간에만 전체화면이 열린다
-    try { localStorage.setItem('sg2_login_id', loginEl.value); } catch (e2) {}
-    enter(loginEl.value, document.getElementById('pw').value, '');
+    if (window.SG_FS) SG_FS.arm();     // 학생 표시만 남긴다 — 전체화면은 시험을 시작할 때 걸린다
+    enter(loginEl.value.trim(), document.getElementById('pw').value, '');
   });
 
   /* ── QR 카드 ────────────────────────────────────────────────
@@ -312,42 +199,13 @@
     document.getElementById('login').value = c.id;
     examDateEl.value = c.date;
     saveExamDate(c.date);
-    if (window.SG_FS) SG_FS.armAndEnter();     // QR 로 들어와도 학생 화면은 전체화면
+    if (window.SG_FS) SG_FS.arm();     // QR 로 들어와도 같다 — 전체화면은 시험에서
     enter(c.id, '444444', c.date);   // 카드가 자기 시험일을 들고 온다
   }
 
   // 카드를 폰 카메라로 찍어 열었을 때: login.html#SG2|smeag007|2026-08-10
   var hash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
   if (hash.indexOf('SG2|') === 0) useCode(hash);
-
-  var scanBtn = document.getElementById('scan-btn');
-  var scanBox = document.getElementById('scan');
-  var stop = null;
-
-  if (window.SG_QR && SG_QR.canScan()) {
-    scanBtn.hidden = false;
-    document.getElementById('or-scan').hidden = false;
-  }
-
-  scanBtn.addEventListener('click', function () {
-    scanBox.classList.add('on');
-    scanBtn.hidden = true;
-    stop = SG_QR.scan(document.getElementById('cam'), function (text) {
-      scanBox.classList.remove('on');
-      scanBtn.hidden = false;
-      useCode(text);
-    }, function () {
-      scanBox.classList.remove('on');
-      scanBtn.hidden = false;
-      show('Cannot open the camera. Type your ID instead.', '카메라를 열 수 없습니다. 아이디를 직접 입력하세요.');
-    });
-  });
-
-  document.getElementById('scan-stop').addEventListener('click', function () {
-    if (stop) stop();
-    scanBox.classList.remove('on');
-    scanBtn.hidden = false;
-  });
 })();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
