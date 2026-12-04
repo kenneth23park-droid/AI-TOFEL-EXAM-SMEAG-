@@ -102,7 +102,8 @@ check(sets.length > 0, '세트를 하나도 찾지 못했습니다 — 이 검�
 function registrationPoints(n) {
   var S = 'set' + n, U = 'SET' + n, G = 'SMEAG_SET' + n;
   return [
-    { file: 'login.html', want: 'value="' + S + '"', why: '로그인 계정 목록' },
+    /* login.html 은 2026-12-04 부터 아이디·비밀번호 칸만 있다 — 계정 목록(datalist)이
+       없어졌으므로 세트를 등록할 자리도 없다. */
     { file: 'dashboard.html', want: 'assets/' + S + '.js', why: '학생 대시보드가 팩을 싣는다' },
     { file: 'exam-runtime.html', want: 'assets/' + S + '.js', why: '시험 화면이 팩을 싣는다' },
     { file: 'review.html', want: 'assets/' + S + '.js', why: '리뷰가 팩을 싣는다' },
